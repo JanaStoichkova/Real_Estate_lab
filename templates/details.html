@@ -1,0 +1,93 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+    <script src="{% static 'js/bootstrap.bundle.js' %}"></script>
+
+    <title>{{ property.name }} - Real Estate</title>
+    <style>
+        .property-image {
+            max-height: 500px;
+            object-fit: cover;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'index' %}">
+                <img src="{% static 'logo.png' %}" alt="Logo" height="40">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Properties</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <a href="{% url 'index' %}" class="btn btn-outline-dark mb-4">&larr; Back to Properties</a>
+        
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                {% if property.image %}
+                    <img src="{{ property.image.url }}" alt="{{ property.name }}" class="property-image rounded shadow">
+                {% else %}
+                    <div class="bg-light d-flex align-items-center justify-content-center rounded shadow" style="height: 400px;">
+                        <p class="text-muted">No image available</p>
+                    </div>
+                {% endif %}
+            </div>
+            <div class="col-lg-6">
+                <h1 class="mb-3">{{ property.name }}</h1>
+                <p class="lead text-primary fw-bold">${{ property.get_price }}</p>
+                <hr>
+                <div class="mb-4">
+                    <h5>Property Details</h5>
+                    <p><strong>Area:</strong> {{ property.area }} sq ft</p>
+                </div>
+                
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Edit Property</h5>
+                        <form method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                {{ form.as_p }}
+                            </div>
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-dark">Save Changes</button>
+                                <a href="{% url 'delete' property.id %}" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this property?')">Delete Property</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white py-4 mt-auto">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2024 Real Estate. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

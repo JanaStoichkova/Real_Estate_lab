@@ -1,0 +1,105 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+    <script src="{% static 'js/bootstrap.bundle.js' %}"></script>
+
+    <title>{% block title %}Real Estate{% endblock %}</title>
+    <style>
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('{% static "house3.jpg" %}');
+            background-size: cover;
+            background-position: center;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero-text {
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+        .property-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        .property-card img {
+            height: 200px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'index' %}">
+                <img src="{% static 'logo.png' %}" alt="Logo" height="40">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Properties</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-section">
+        <div class="text-center hero-text">
+            <h1 class="display-3 fw-bold">Find Your Dream Home</h1>
+            <p class="lead">Browse our collection of premium properties</p>
+        </div>
+    </div>
+
+    <section class="container py-5">
+        <h2 class="text-center mb-4">Featured Properties</h2>
+        <div class="row g-4">
+            {% for prop in property_list %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card property-card h-100">
+                        {% if prop.image %}
+                            <img class="card-img-top" src="{{ prop.image.url }}" alt="{{ prop.name }}">
+                        {% else %}
+                            <img class="card-img-top" src="{% static 'placeholder.jpg' %}" alt="No image">
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ prop.name }}</h5>
+                            <p class="card-text text-muted">Area: {{ prop.area }} sq ft</p>
+                            <p class="card-text fw-bold text-primary">${{ prop.get_price }}</p>
+                            <a href="{% url 'details' prop.id %}" class="btn btn-outline-dark">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12 text-center">
+                    <p class="text-muted">No properties available at the moment.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-4 mt-auto">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2024 Real Estate. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
